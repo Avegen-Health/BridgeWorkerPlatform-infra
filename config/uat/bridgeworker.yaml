@@ -38,6 +38,11 @@ parameters:
   AddfExportDlqSqsQueueUrl: https://sqs.us-east-1.amazonaws.com/433864969993/Bridge-ADDF-Export-DLQ-uat
   # Azure staging container.
   #
+  # 2026-12-01: repointed back to our own account `gvbridgeaddfexportuat`, NEW empty container
+  # `addf-export-v2`, so the keyboard folder rename (month=YYYY-MM -> <YEAR>__<MM>) is tested on
+  # our storage before UAT moves to ADDI's new container. ADDI's `biaffect-staging` stops
+  # receiving deliveries until that switch. Account is open to all networks (no IP rules).
+  #
   # 2026-09-29: repointed at the ADDI-supplied account `addidatastorage1`, container
   # `biaffect-staging`. This replaces the throwaway `gvbridgeaddfexporttest` used on 2026-09-28
   # to rehearse the account/SAS swap (PR #17), which in turn replaced the GV-owned
@@ -53,7 +58,7 @@ parameters:
   # The destination account firewall must allow the worker's dedicated ADDF egress EIP
   # 184.193.232.51 (eipalloc-0382e6bbb08fb5c72). A firewall 403 and a bad-SAS 403 are
   # indistinguishable in the worker log - check the firewall before re-cutting the token.
-  AddfAzureContainerUrl: https://addidatastorage1.blob.core.windows.net/biaffect-staging
+  AddfAzureContainerUrl: https://gvbridgeaddfexportuat.blob.core.windows.net/addf-export-v2
   AddfBlobSasToken: !ssm /bridgeworker-uat/AddfBlobSasToken
   AddfBlobSasExpiry: !ssm /bridgeworker-uat/AddfBlobSasExpiry
   AddfExportEnabled: 'false'
