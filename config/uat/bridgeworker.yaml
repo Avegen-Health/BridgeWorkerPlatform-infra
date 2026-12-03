@@ -7,8 +7,7 @@ parameters:
   BridgeEnv: uat
   BridgeUser: heroku
   # Dedicated least-privilege worker service account (roles=[worker]) in the `api` app; password in SSM
-  # /bridgeworker-uat/BridgeWorkerPassword. Was akash.shinde@avegenhealth.com - that is a real SUPERADMIN
-  # personal account and must NOT be used as a service credential.
+  # /bridgeworker-uat/BridgeWorkerPassword. Never point this at a personal or admin account.
   BridgeWorkerEmail: bridge+worker-uat@avegenhealth.com
   BridgeWorkerStudy: api
   # Bridge (BS2) server the worker signs into. Confirmed live uat endpoint (returns BS2 JSON) and matches the
