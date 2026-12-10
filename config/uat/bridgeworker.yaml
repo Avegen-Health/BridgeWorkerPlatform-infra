@@ -37,6 +37,12 @@ parameters:
   AddfExportDlqSqsQueueUrl: https://sqs.us-east-1.amazonaws.com/433864969993/Bridge-ADDF-Export-DLQ-uat
   # Azure staging container.
   #
+  # 2026-12-10: repointed at ADDI's new account `addistaging`, container `biaffect-staging`
+  # (action plan item #2). Fresh start: no earlier data copied; tables appear as they get new
+  # rows. SAS (racwdl, sr=c, https, no IP restriction) written to SSM first (token v9, expiry v3
+  # = 2026-12-30, so the SAS-expiry alarm fires at once - get a longer token before 12-28).
+  # The account rejects anonymous access with 409 (not a firewall 403), so it is not IP-locked.
+  #
   # 2026-12-01: repointed back to our own account `gvbridgeaddfexportuat`, NEW empty container
   # `addf-export-v2`, so the keyboard folder rename (month=YYYY-MM -> <YEAR>__<MM>) is tested on
   # our storage before UAT moves to ADDI's new container. ADDI's `biaffect-staging` stops
@@ -57,7 +63,7 @@ parameters:
   # The destination account firewall must allow the worker's dedicated ADDF egress EIP
   # 184.193.232.51 (eipalloc-0382e6bbb08fb5c72). A firewall 403 and a bad-SAS 403 are
   # indistinguishable in the worker log - check the firewall before re-cutting the token.
-  AddfAzureContainerUrl: https://gvbridgeaddfexportuat.blob.core.windows.net/addf-export-v2
+  AddfAzureContainerUrl: https://addistaging.blob.core.windows.net/biaffect-staging
   AddfBlobSasToken: !ssm /bridgeworker-uat/AddfBlobSasToken
   AddfBlobSasExpiry: !ssm /bridgeworker-uat/AddfBlobSasExpiry
   AddfExportEnabled: 'false'
